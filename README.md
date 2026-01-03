@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chewremover
 
-## Getting Started
+**Chew through AI watermarks with neural inpainting.**
 
-First, run the development server:
+A local-first watermark removal tool that uses LaMa neural network inpainting to seamlessly remove AI generator watermarks (Gemini sparkles, DALL-E signatures, Midjourney badges, etc.) from images.
+
+## Features
+
+- **LaMa Neural Inpainting** - State-of-the-art inpainting for seamless removal
+- **Auto-Detection** - Automatically finds watermarks in corners and text overlays
+- **Manual Selection** - Draw regions for precise control
+- **100% Local** - Runs entirely on your machine, no data leaves your computer
+- **Optional GPT Image** - Use OpenAI's image editing API for difficult cases
+
+## Quick Start (Docker)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Clone the repo
+git clone https://github.com/yourusername/chewremover.git
+cd chewremover
+
+# Start with Docker Compose
+docker-compose up
+
+# Open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Frontend (Next.js)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+# Open http://localhost:3000
+```
 
-## Learn More
+### Backend (FastAPI)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload --host 0.0.0.0 --port 8001
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Optional Dependencies
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# OCR text detection (improves text watermark detection)
+pip install pytesseract
+# Also install Tesseract: brew install tesseract (macOS) or apt install tesseract-ocr (Linux)
+```
 
-## Deploy on Vercel
+## How It Works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Upload** - Drag and drop your image
+2. **Detect** - Auto-detect watermarks or draw a region manually
+3. **Remove** - LaMa neural network fills in the masked area seamlessly
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Detection Modes
+
+| Mode | Description |
+|------|-------------|
+| `auto` | Combines corner + text detection |
+| `corners` | Edge detection in image corners |
+| `text` | OCR-based text detection |
+| `region` | User-drawn rectangle |
+
+### Inpainting Pipeline
+
+1. **LaMa** (preferred) - Large Mask Inpainting neural network
+2. **OpenCV fallback** - Blended TELEA + Navier-Stokes algorithms
+3. **GPT Image** (optional) - OpenAI API with color matching
+
+## Environment Variables
+
+Copy `.env.local.example` to `.env.local` and configure:
+
+```bash
+# Backend URL (for Docker setup)
+BACKEND_URL=http://localhost:8001
+
+# Optional: OpenAI API for GPT Image engine
+OPENAI_API_KEY=sk-...
+```
+
+### Backend Options
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `OPENAI_API_KEY` | - | Required for GPT Image engine |
+| `OPENAI_IMAGE_MODEL` | `gpt-image-1` | Image editing model |
+| `OPENAI_COLOR_MATCH` | `true` | LAB color histogram matching |
+| `OPENAI_SEAMLESS_BLEND` | `true` | Poisson seamless cloning |
+
+## Tech Stack
+
+- **Frontend**: Next.js 16, React 19, TailwindCSS
+- **Backend**: FastAPI, Python 3.11+
+- **Inpainting**: LaMa (simple-lama-inpainting), OpenCV
+- **Containerization**: Docker, Docker Compose
+
+## Project Structure
+
+```
+chewremover/
+├── app/                    # Next.js frontend
+│   ├── page.tsx           # Main UI component
+│   └── api/               # API routes (proxy to backend)
+├── backend/
+│   ├── main.py            # FastAPI server
+│   └── inpaint.py         # Detection & inpainting engine
+├── public/                # Static assets
+├── docker-compose.yml     # Container orchestration
+└── CLAUDE.md             # AI assistant context
+```
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+## Acknowledgments
+
+- [LaMa](https://github.com/advimman/lama) - Large Mask Inpainting
+- [simple-lama-inpainting](https://github.com/enesmsahin/simple-lama-inpainting) - Easy-to-use LaMa wrapper
