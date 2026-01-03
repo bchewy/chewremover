@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    volumes:
+      # Persist uploads between restarts
+      - backend_uploads:/app/uploads
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Force CPU-only mode - prevents PyTorch from trying to use CUDA
+      - CUDA_VISIBLE_DEVICES=
+      # Optional: OpenAI API key for GPT Image engine
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  backend_uploads:

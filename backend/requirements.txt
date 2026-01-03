@@ -1,0 +1,15 @@
+# FastAPI and server
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Image processing
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# LaMa inpainting (optional but recommended)
+# Note: torch is installed separately in Dockerfile as CPU-only version
+simple-lama-inpainting>=0.1.0
+
+# OCR for text detection (optional)
+# pytesseract>=0.3.10

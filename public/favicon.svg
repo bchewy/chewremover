@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Dark background -->
+  <rect width="32" height="32" rx="6" fill="#1a1814"/>
+  <!-- Gold C with bite -->
+  <g fill="#e8c47c">
+    <!-- C shape -->
+    <path d="M16 6C10.5 6 6 10.5 6 16s4.5 10 10 10c2.5 0 4.8-.9 6.5-2.5l-4-4c-.7.6-1.6 1-2.5 1-2.2 0-4-1.8-4-4s1.8-4 4-4c.9 0 1.8.4 2.5 1l4-4C20.8 6.9 18.5 6 16 6z"/>
+  </g>
+  <!-- Bite mark (triangular notch) -->
+  <path d="M20 16l7-5v10z" fill="#e8c47c"/>
+</svg>
